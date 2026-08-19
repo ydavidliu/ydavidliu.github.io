@@ -327,6 +327,7 @@
   position: relative;
   overflow: hidden;
   background: transparent;
+  align-items: flex-start;
 }
 
 .landing-reel-veil {
@@ -478,6 +479,11 @@
 
 .landing-reel-photo {
   opacity: 0.92;
+  transition: opacity 0.15s ease;
+}
+
+.landing-wall:has(.landing-reel-frame:hover) .landing-reel-photo {
+  opacity: 1;
 }
 
 .landing-reel-caption {
@@ -550,10 +556,14 @@
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.landing-md-window:hover,
 .landing-md-window:focus-visible {
   border-color: rgba(255, 255, 255, 0.38);
-  background: rgba(18, 18, 24, 0.96);
+  background: rgba(18, 18, 24, 1);
+}
+
+.landing-wall:has(.landing-md-window:hover) .landing-md-window {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(18, 18, 24, 1);
 }
 
 .landing-md-bar {

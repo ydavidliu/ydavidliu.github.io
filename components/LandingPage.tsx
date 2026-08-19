@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { withBasePath } from '@/lib/basePath';
@@ -23,8 +23,8 @@ const NAME = 'DAVID YIYANG LIU';
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*';
 const PORTAL_CYCLE: Array<{ focus: 'filmmaker' | 'researcher' | null; ms: number }> = [
   { focus: null, ms: 5000 },
-  { focus: 'researcher', ms: 2000 },
-  { focus: 'filmmaker', ms: 2000 },
+  { focus: 'researcher', ms: 1000 },
+  { focus: 'filmmaker', ms: 1000 },
 ];
 const BACKGROUND_POSTER = '/david-liu-cinematography-stills/always-have-you-01.jpg';
 const BG_STORAGE_KEY = 'landing-bg-clip';
@@ -100,7 +100,7 @@ function useTypewriterStream(beats: ScriptBeat[], reducedMotion: boolean) {
         const finished = beat;
         const finishedId = nextId;
         nextId += 1;
-        const hold = finished.kind === 'dialogue' || finished.kind === 'action' ? 700 : 380;
+        const hold = finished.kind === 'dialogue' || finished.kind === 'action' ? 230 : 130;
         timeoutId = window.setTimeout(() => {
           setCompleted((prev) =>
             [...prev, { id: finishedId, kind: finished.kind, text: finished.text }].slice(-7)
@@ -109,15 +109,16 @@ function useTypewriterStream(beats: ScriptBeat[], reducedMotion: boolean) {
           beatIndex = (beatIndex + 1) % beats.length;
           setCurrentKind(beats[beatIndex].kind);
           setCurrent('');
-          timeoutId = window.setTimeout(tick, 160);
+          timeoutId = window.setTimeout(tick, 55);
         }, hold);
         return;
       }
 
-      timeoutId = window.setTimeout(tick, 22);
+      // ~230 wpm (5 chars/word) — just above the fastest recorded sustained human typing speed.
+      timeoutId = window.setTimeout(tick, 43);
     };
 
-    timeoutId = window.setTimeout(tick, 400);
+    timeoutId = window.setTimeout(tick, 140);
     return () => window.clearTimeout(timeoutId);
   }, [beats, reducedMotion]);
 
@@ -138,10 +139,23 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-function tileCards(cards: LandingCard[], copies: number) {
-  return Array.from({ length: copies }, (_, copy) =>
+type WallEntry = { card: LandingCard; key: string; showCaption: boolean };
+
+/** Stills are grouped consecutively by film, so only the first still of each run needs a caption. */
+function withCaptionFlags(entries: { card: LandingCard; key: string }[]): WallEntry[] {
+  return entries.map(({ card, key }, i) => {
+    const prev = entries[i - 1]?.card;
+    const showCaption =
+      card.kind !== 'still' || i === 0 || prev?.kind !== 'still' || prev.title !== card.title;
+    return { card, key, showCaption };
+  });
+}
+
+function tileCards(cards: LandingCard[], copies: number): WallEntry[] {
+  const flat = Array.from({ length: copies }, (_, copy) =>
     cards.map((card) => ({ card, key: `${card.id}-${copy}` })),
   ).flat();
+  return withCaptionFlags(flat);
 }
 
 /**
@@ -297,10 +311,12 @@ function WallCard({
   card,
   skin,
   priority,
+  showCaption = true,
 }: {
   card: LandingCard;
   skin: ColumnSkin;
   priority?: boolean;
+  showCaption?: boolean;
 }) {
   if (skin === 'terminal') {
     return <TerminalCard card={card} />;
@@ -323,19 +339,23 @@ function WallCard({
         loading={priority ? 'eager' : 'lazy'}
         className="landing-reel-photo landing-still-img block w-full h-auto"
       />
-      <span className="landing-reel-caption">
-        <span className="text-[10px] font-bold tracking-[0.16em] text-white">{card.title}</span>
-        <span className="mt-0.5 text-[9px] tracking-wider text-neutral-400">{card.meta}</span>
-      </span>
+      {showCaption && (
+        <span className="landing-reel-caption">
+          <span className="text-[10px] font-bold tracking-[0.16em] text-white">{card.title}</span>
+          <span className="mt-0.5 text-[9px] tracking-wider text-neutral-400">{card.meta}</span>
+        </span>
+      )}
     </Link>
   );
 }
 
 const FILM_FRAME_START = 19;
-const FILM_FRAME_COUNT = 16;
+const FILM_FRAME_HEIGHT = 128;
+/** Rendered before the real photo stack has been measured, so the rail isn't empty on first paint. */
+const FILM_FRAME_COUNT_FALLBACK = 40;
 
-function FilmRail({ edge }: { edge: 'stock' | 'key' }) {
-  const frames = Array.from({ length: FILM_FRAME_COUNT }, (_, i) => FILM_FRAME_START + i);
+function FilmRail({ edge, frameCount }: { edge: 'stock' | 'key'; frameCount: number }) {
+  const frames = Array.from({ length: frameCount }, (_, i) => FILM_FRAME_START + i);
   return (
     <div className={`landing-reel-rail landing-reel-rail--${edge}`} aria-hidden>
       {frames.map((n) => (
@@ -365,18 +385,24 @@ function ColumnChrome({
   skin,
   dimmed,
   children,
+  frameCount,
+  stockRef,
 }: {
   skin: ColumnSkin;
   dimmed?: boolean;
   children: ReactNode;
+  frameCount?: number;
+  stockRef?: (node: HTMLDivElement | null) => void;
 }) {
   if (skin === 'reel') {
     return (
       <div className={`landing-reel flex${dimmed ? ' is-dimmed' : ''}`}>
         <div className="landing-reel-veil" aria-hidden />
-        <FilmRail edge="stock" />
-        <div className="landing-reel-stock min-w-0 flex-1">{children}</div>
-        <FilmRail edge="key" />
+        <FilmRail edge="stock" frameCount={frameCount ?? FILM_FRAME_COUNT_FALLBACK} />
+        <div ref={stockRef} className="landing-reel-stock min-w-0 flex-1">
+          {children}
+        </div>
+        <FilmRail edge="key" frameCount={frameCount ?? FILM_FRAME_COUNT_FALLBACK} />
       </div>
     );
   }
@@ -513,6 +539,102 @@ function BackgroundPicker({
   );
 }
 
+/**
+ * Memoized so the typewriter's per-character re-renders (every ~40ms) don't also reconcile this
+ * subtree — it's by far the heaviest part of the page (hundreds of decorative reel-rail frames
+ * across four rail instances), and re-rendering it on every keystroke was throttling the
+ * typewriter down to a fraction of its configured speed.
+ */
+const LandingWall = memo(function LandingWall({
+  reducedMotion,
+  hovered,
+  reelFrameCounts,
+  reelStockNodes,
+  pinRealm,
+}: {
+  reducedMotion: boolean;
+  hovered: 'filmmaker' | 'researcher' | null;
+  reelFrameCounts: Record<string, number>;
+  reelStockNodes: MutableRefObject<Record<string, HTMLDivElement | null>>;
+  pinRealm: (value: 'filmmaker' | 'researcher' | null) => void;
+}) {
+  return (
+    <div
+      className="landing-wall pointer-events-auto absolute inset-0 z-[1] overflow-hidden"
+      style={{
+        maskImage:
+          'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)',
+        WebkitMaskImage:
+          'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)',
+      }}
+    >
+      <div className="flex h-full justify-center gap-3 px-3 pt-4 sm:gap-4 sm:px-8 lg:px-14">
+        {LANDING_COLUMNS.map((column, columnIndex) => {
+          const sourceCards = reducedMotion ? column.cards.slice(0, 8) : column.cards;
+          const looped = reducedMotion
+            ? withCaptionFlags(sourceCards.map((card) => ({ card, key: card.id })))
+            : tileCards(sourceCards, tileCopiesFor(column.skin, sourceCards.length));
+          const stackClass =
+            column.skin === 'reel'
+              ? 'flex flex-col gap-[2px] py-1'
+              : 'landing-ide-stream';
+          const dimmed =
+            (column.skin === 'reel' && hovered === 'researcher') ||
+            (column.skin === 'terminal' && hovered === 'filmmaker');
+          const frameCount = reelFrameCounts[column.id];
+          const setStockNode = (node: HTMLDivElement | null) => {
+            reelStockNodes.current[column.id] = node;
+          };
+          return (
+            <div
+              key={column.id}
+              className={`landing-col relative h-full min-w-0 flex-1 basis-0 overflow-hidden ${columnVisibilityClass(column.visibility)}`}
+              onMouseEnter={() => pinRealm(column.skin === 'reel' ? 'filmmaker' : 'researcher')}
+              onMouseLeave={() => pinRealm(null)}
+            >
+              {reducedMotion ? (
+                <ColumnChrome skin={column.skin} dimmed={dimmed} frameCount={frameCount} stockRef={setStockNode}>
+                  <div className={stackClass}>
+                    {looped.map(({ card, key, showCaption }) => (
+                      <WallCard key={key} card={card} skin={column.skin} showCaption={showCaption} />
+                    ))}
+                  </div>
+                </ColumnChrome>
+              ) : (
+                <div
+                  className={column.direction === 'up' ? 'landing-track-up' : 'landing-track-down'}
+                  style={{ ['--wall-duration' as string]: `${column.duration}s` }}
+                >
+                  <ColumnChrome skin={column.skin} dimmed={dimmed} frameCount={frameCount} stockRef={setStockNode}>
+                    <div className={stackClass}>
+                      {looped.map(({ card, key, showCaption }, cardIndex) => (
+                        <WallCard
+                          key={key}
+                          card={card}
+                          skin={column.skin}
+                          priority={columnIndex === 0 && cardIndex < 2}
+                          showCaption={showCaption}
+                        />
+                      ))}
+                    </div>
+                  </ColumnChrome>
+                  <ColumnChrome skin={column.skin} dimmed={dimmed} frameCount={frameCount}>
+                    <div className={stackClass} aria-hidden>
+                      {looped.map(({ card, key, showCaption }) => (
+                        <WallCard key={`${key}-dup`} card={card} skin={column.skin} showCaption={showCaption} />
+                      ))}
+                    </div>
+                  </ColumnChrome>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+});
+
 export default function LandingPage() {
   const scrambledName = useScramble(NAME, 800);
   const reducedMotion = usePrefersReducedMotion();
@@ -524,6 +646,8 @@ export default function LandingPage() {
   const hovered = pinned ?? autoFocus;
   const portalsVisible = hovered !== null;
   const bgClip = LANDING_BG_CLIPS[bgIndex] ?? LANDING_BG_CLIPS[LANDING_BG_START_INDEX] ?? LANDING_BG_CLIPS[0];
+  const [reelFrameCounts, setReelFrameCounts] = useState<Record<string, number>>({});
+  const reelStockNodes = useRef<Record<string, HTMLDivElement | null>>({});
 
   if (!bgClip) {
     throw new Error('No landing background clips found in /public/background');
@@ -536,14 +660,56 @@ export default function LandingPage() {
     if (found >= 0) setBgIndex(found);
   }, []);
 
-  const pinRealm = (value: 'filmmaker' | 'researcher' | null) => {
+  /**
+   * Each film-reel rail is a stack of real DOM frames printed with sprocket numbers, not a
+   * repeating background, so it has to be re-sized to actually cover the photo stack scrolling
+   * beside it — otherwise the print runs out partway down and the rest of the reel goes blank.
+   * Measure the real content height (which varies with viewport width and card count) and size
+   * the rail to match, instead of guessing a fixed frame count.
+   */
+  useEffect(() => {
+    const reelColumns = LANDING_COLUMNS.filter((column) => column.skin === 'reel');
+    if (reelColumns.length === 0) return;
+
+    const measure = () => {
+      setReelFrameCounts((prev) => {
+        let changed = false;
+        const next = { ...prev };
+        for (const column of reelColumns) {
+          const node = reelStockNodes.current[column.id];
+          const height = node?.getBoundingClientRect().height ?? 0;
+          if (height <= 0) continue;
+          const needed = Math.ceil(height / FILM_FRAME_HEIGHT) + 2;
+          if (next[column.id] !== needed) {
+            next[column.id] = needed;
+            changed = true;
+          }
+        }
+        return changed ? next : prev;
+      });
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    for (const column of reelColumns) {
+      const node = reelStockNodes.current[column.id];
+      if (node) observer.observe(node);
+    }
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  const pinRealm = useCallback((value: 'filmmaker' | 'researcher' | null) => {
     window.clearTimeout(hoverLeaveTimer.current);
     if (value === null) {
       hoverLeaveTimer.current = window.setTimeout(() => setPinned(null), 140);
       return;
     }
     setPinned(value);
-  };
+  }, []);
 
   useEffect(() => {
     return () => window.clearTimeout(hoverLeaveTimer.current);
@@ -603,74 +769,13 @@ export default function LandingPage() {
         }}
       />
 
-      <div
-        className="landing-wall pointer-events-auto absolute inset-0 z-[1] overflow-hidden"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)',
-        }}
-      >
-        <div className="flex h-full justify-center gap-3 px-3 pt-4 sm:gap-4 sm:px-8 lg:px-14">
-          {LANDING_COLUMNS.map((column, columnIndex) => {
-            const sourceCards = reducedMotion ? column.cards.slice(0, 8) : column.cards;
-            const looped = reducedMotion
-              ? sourceCards.map((card) => ({ card, key: card.id }))
-              : tileCards(sourceCards, tileCopiesFor(column.skin, sourceCards.length));
-            const stackClass =
-              column.skin === 'reel'
-                ? 'flex flex-col gap-[2px] py-1'
-                : 'landing-ide-stream';
-            const dimmed =
-              (column.skin === 'reel' && hovered === 'researcher') ||
-              (column.skin === 'terminal' && hovered === 'filmmaker');
-            return (
-              <div
-                key={column.id}
-                className={`landing-col relative h-full min-w-0 flex-1 basis-0 overflow-hidden ${columnVisibilityClass(column.visibility)}`}
-                onMouseEnter={() => pinRealm(column.skin === 'reel' ? 'filmmaker' : 'researcher')}
-                onMouseLeave={() => pinRealm(null)}
-              >
-                {reducedMotion ? (
-                  <ColumnChrome skin={column.skin} dimmed={dimmed}>
-                    <div className={stackClass}>
-                      {looped.map(({ card, key }) => (
-                        <WallCard key={key} card={card} skin={column.skin} />
-                      ))}
-                    </div>
-                  </ColumnChrome>
-                ) : (
-                  <div
-                    className={column.direction === 'up' ? 'landing-track-up' : 'landing-track-down'}
-                    style={{ ['--wall-duration' as string]: `${column.duration}s` }}
-                  >
-                    <ColumnChrome skin={column.skin} dimmed={dimmed}>
-                      <div className={stackClass}>
-                        {looped.map(({ card, key }, cardIndex) => (
-                          <WallCard
-                            key={key}
-                            card={card}
-                            skin={column.skin}
-                            priority={columnIndex === 0 && cardIndex < 2}
-                          />
-                        ))}
-                      </div>
-                    </ColumnChrome>
-                    <ColumnChrome skin={column.skin} dimmed={dimmed}>
-                      <div className={stackClass} aria-hidden>
-                        {looped.map(({ card, key }) => (
-                          <WallCard key={`${key}-dup`} card={card} skin={column.skin} />
-                        ))}
-                      </div>
-                    </ColumnChrome>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      <LandingWall
+        reducedMotion={reducedMotion}
+        hovered={hovered}
+        reelFrameCounts={reelFrameCounts}
+        reelStockNodes={reelStockNodes}
+        pinRealm={pinRealm}
+      />
 
       <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,_transparent_40%,_rgba(0,0,0,0.12)_78%,_rgba(0,0,0,0.32)_100%)]" />
 

@@ -245,7 +245,7 @@ export const LANDING_COLUMNS: LandingColumn[] = [
   {
     id: 'col-film-left',
     direction: 'up',
-    duration: 178,
+    duration: 540,
     visibility: 'always',
     skin: 'reel',
     cards: [
@@ -317,7 +317,7 @@ export const LANDING_COLUMNS: LandingColumn[] = [
   {
     id: 'col-film-right',
     direction: 'up',
-    duration: 245,
+    duration: 740,
     visibility: 'md',
     skin: 'reel',
     cards: [
