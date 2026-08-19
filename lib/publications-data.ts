@@ -20,7 +20,7 @@ export const RESEARCHER_INFO = {
   group: 'UNSW NLP',
   bio: [
     "I'm an MPhil student at the University of New South Wales (UNSW), researching the intersection of narrative theory, natural language processing, and large language models. I'm part of the UNSW NLP research group.",
-    'My work applies narratological frameworks to the design and evaluation of story-generation systems, and explores reinforcement learning methods for producing more coherent, theory-informed narratives. I also collaborate on research applying VR and generative AI to filmmaking education — a natural extension of my background as a filmmaker.',
+    'My work applies narratological frameworks to the design and evaluation of story-generation systems, and explores reinforcement learning methods for producing more coherent, theory-informed narratives. I also collaborate on research applying VR and generative AI to filmmaking education.',
   ],
   interests: ['Narrative Theory', 'Natural Language Processing', 'Large Language Models', 'Reinforcement Learning', 'Generative AI'],
 };
