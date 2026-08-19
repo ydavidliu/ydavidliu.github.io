@@ -10,11 +10,13 @@ const courierPrime = Courier_Prime({
 });
 
 export const metadata: Metadata = {
-  title: 'DAVID YIYANG LIU — Filmmaker',
-  description: 'Portfolio of filmmaker David Yiyang Liu. Selected films, stills, and video work.',
+  title: 'DAVID YIYANG LIU — Filmmaker & Researcher',
+  description:
+    'Portfolio of David Yiyang Liu — filmmaker and MPhil researcher at UNSW NLP, working across narrative theory, LLMs, and selected film work.',
   openGraph: {
-    title: 'DAVID YIYANG LIU — Filmmaker',
-    description: 'Portfolio of filmmaker David Yiyang Liu. Selected films, stills, and video work.',
+    title: 'DAVID YIYANG LIU — Filmmaker & Researcher',
+    description:
+      'Portfolio of David Yiyang Liu — filmmaker and MPhil researcher at UNSW NLP, working across narrative theory, LLMs, and selected film work.',
     type: 'website',
   },
 };
