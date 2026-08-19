@@ -166,13 +166,26 @@ export default function PortfolioClient({ initialFilms }: { initialFilms: FilmPr
         {/* INFORMATION TAB */}
         {activeTab === 'info' && (
           <div className="max-w-4xl mx-auto border border-white/20 bg-neutral-950 p-6 sm:p-10 space-y-8">
-            <div className="border-b border-white/20 pb-4">
-              <h2 className="text-base sm:text-lg tracking-[0.2em] uppercase font-bold text-white">
-                DAVID YIYANG LIU — BIOGRAPHY & CREDITS
-              </h2>
-              <p className="text-xs text-neutral-400 tracking-wider mt-1 italic">
-                FILMMAKER — SYDNEY, AUSTRALIA
-              </p>
+            <div className="border-b border-white/20 pb-4 flex items-start justify-between gap-6">
+              <div>
+                <h2 className="text-base sm:text-lg tracking-[0.2em] uppercase font-bold text-white">
+                  DAVID YIYANG LIU — BIOGRAPHY & CREDITS
+                </h2>
+                <p className="text-xs text-neutral-400 tracking-wider mt-1 italic">
+                  FILMMAKER — SYDNEY, AUSTRALIA
+                </p>
+              </div>
+
+              <div className="shrink-0 border border-white/20">
+                <Image
+                  src={withBasePath('/researcher/david-liu-headshot-bw.jpg')}
+                  alt="David Yiyang Liu"
+                  width={900}
+                  height={1125}
+                  className="grayscale w-20 sm:w-28 h-auto"
+                  priority
+                />
+              </div>
             </div>
 
             <div className="space-y-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">

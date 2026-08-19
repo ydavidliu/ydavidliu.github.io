@@ -40,7 +40,7 @@ const PUBLICATIONS_BY_THEME = PUBLICATIONS.reduce<Record<string, typeof PUBLICAT
 );
 
 export default function ResearcherPage() {
-  const [activeTab, setActiveTab] = useState<'publications' | 'about' | 'contact'>('publications');
+  const [activeTab, setActiveTab] = useState<'publications' | 'about' | 'contact'>('about');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = () => {
