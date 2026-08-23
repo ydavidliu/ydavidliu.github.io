@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "test": "node --test scripts/static-export.test.mjs",
     "start": "next start",
     "lint": "eslint .",
     "clean": "rm -rf .next"

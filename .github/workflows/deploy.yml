@@ -49,6 +49,9 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.base-path.outputs.value }}
         run: npm run build
 
+      - name: Test static export
+        run: npm test
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

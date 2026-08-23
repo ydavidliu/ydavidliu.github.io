@@ -211,7 +211,7 @@ function columnVisibilityClass(visibility: 'always' | 'md' | 'lg') {
   return 'block';
 }
 
-function TerminalCard({ card }: { card: LandingCard }) {
+const TerminalCard = memo(function TerminalCard({ card }: { card: LandingCard }) {
   if (card.kind === 'publication') {
     return (
       <MarkdownWindow href={card.href}>
@@ -305,9 +305,9 @@ function TerminalCard({ card }: { card: LandingCard }) {
   }
 
   return null;
-}
+});
 
-function WallCard({
+const WallCard = memo(function WallCard({
   card,
   skin,
   priority,
@@ -347,14 +347,14 @@ function WallCard({
       )}
     </Link>
   );
-}
+});
 
 const FILM_FRAME_START = 19;
 const FILM_FRAME_HEIGHT = 128;
 /** Rendered before the real photo stack has been measured, so the rail isn't empty on first paint. */
 const FILM_FRAME_COUNT_FALLBACK = 40;
 
-function FilmRail({ edge, frameCount }: { edge: 'stock' | 'key'; frameCount: number }) {
+const FilmRail = memo(function FilmRail({ edge, frameCount }: { edge: 'stock' | 'key'; frameCount: number }) {
   const frames = Array.from({ length: frameCount }, (_, i) => FILM_FRAME_START + i);
   return (
     <div className={`landing-reel-rail landing-reel-rail--${edge}`} aria-hidden>
@@ -379,7 +379,7 @@ function FilmRail({ edge, frameCount }: { edge: 'stock' | 'key'; frameCount: num
       ))}
     </div>
   );
-}
+});
 
 function ColumnChrome({
   skin,
@@ -490,7 +490,7 @@ function FilmPlate({
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
         />
       )}
       <div className="landing-plate-grade" />
