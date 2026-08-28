@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+Site: https://ydavidliu.github.io/
+Name: David Yiyang Liu
+Description: Filmmaker and researcher exploring narrative theory, large language models, storytelling, and AI in filmmaking education.
+
+Topics:
+- Narrative theory
+- Large language models
+- Storytelling and generative AI
+- AI in filmmaking education
+- Filmmaking and cinematography
+
+Primary URLs:
+- https://ydavidliu.github.io/
+- https://ydavidliu.github.io/filmmaker
+- https://ydavidliu.github.io/researcher
+- https://scholar.google.com/citations?user=yoWsB_0AAAAJ&hl=en&oi=sra
+
+Sitemap: https://ydavidliu.github.io/sitemap.xml

@@ -36,6 +36,13 @@ test('exports SEO discovery files', async () => {
 
   const sitemap = await assertFile('sitemap.xml');
   assert.match(sitemap, /<loc>.*https:\/\/ydavidliu\.github\.io.*<\/loc>/i, 'sitemap.xml should include the root GitHub Pages URL');
+
+  const llms = await assertFile('llms.txt');
+  assert.match(llms, /David Yiyang Liu/i, 'llms.txt should describe the person and site');
+  assert.match(llms, /Narrative Theory|Large Language Models|Filmmaker/i, 'llms.txt should include core expertise markers');
+
+  const ai = await assertFile('ai.txt');
+  assert.match(ai, /David Yiyang Liu/i, 'ai.txt should describe the same site summary for AI crawlers');
 });
 
 test('exports a not-found page', async () => {

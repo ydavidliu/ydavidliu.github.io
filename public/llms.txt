@@ -1,0 +1,34 @@
+# David Yiyang Liu
+
+## Summary
+David Yiyang Liu is a filmmaker and researcher working at the intersection of narrative theory, natural language processing, large language models, and AI in filmmaking education. His work spans creative practice and academic research, with a focus on how storytelling systems and AI models can better understand narrative structure and support creative workflows.
+
+## Expertise
+- Narrative theory
+- Natural language processing
+- Large language models
+- Storytelling and generative AI
+- AI in filmmaking education
+- Cinematography and visual storytelling
+
+## Research focus
+David Yiyang Liu's current research explores how LLMs can be understood as computational models of narrative, drawing on narratology, story generation, and interpretability. He is also interested in how virtual reality, generative AI, and interactive tools can improve filmmaking education and creative practice.
+
+## Current work
+- MPhil researcher at UNSW NLP
+- Researching narrative theory and large language models
+- Exploring AI-assisted filmmaking education and feedback systems
+- Developing research on story generation, understanding, and narrative evaluation
+
+## Portfolio and profile
+- Home: https://ydavidliu.github.io/
+- Filmmaker portfolio: https://ydavidliu.github.io/filmmaker
+- Research profile: https://ydavidliu.github.io/researcher
+- Google Scholar: https://scholar.google.com/citations?user=yoWsB_0AAAAJ&hl=en&oi=sra
+- UNSW NLP: https://unswnlp.github.io/
+
+## Core identifiers
+Name: David Yiyang Liu
+Role: Filmmaker and Researcher
+Affiliation: UNSW NLP
+Location: Sydney, Australia
