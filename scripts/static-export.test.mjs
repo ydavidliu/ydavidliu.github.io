@@ -30,6 +30,14 @@ test('exports required landing media', async () => {
   await assertFile('david-liu-cinematography-stills/landing-thumbs/always-have-you-01.jpg');
 });
 
+test('exports SEO discovery files', async () => {
+  const robots = await assertFile('robots.txt');
+  assert.match(robots, /Sitemap:/i, 'robots.txt should reference sitemap');
+
+  const sitemap = await assertFile('sitemap.xml');
+  assert.match(sitemap, /<loc>.*portfolio-website.*<\/loc>/i, 'sitemap.xml should include the site URLs');
+});
+
 test('exports a not-found page', async () => {
   await assertFile('404.html');
 });
