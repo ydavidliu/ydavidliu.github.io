@@ -1,5 +1,5 @@
 export const SITE_NAME = 'David Yiyang Liu';
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ydavidliu.github.io/portfolio-website/';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ydavidliu.github.io/';
 
 export const DEFAULT_DESCRIPTION =
   'David Yiyang Liu is a filmmaker and MPhil researcher at UNSW NLP, working across narrative theory, large language models, and AI in filmmaking education.';

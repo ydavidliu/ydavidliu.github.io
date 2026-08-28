@@ -47,6 +47,7 @@ jobs:
       - name: Build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.base-path.outputs.value }}
+          NEXT_PUBLIC_SITE_URL: https://ydavidliu.github.io/
         run: npm run build
 
       - name: Test static export
