@@ -106,7 +106,7 @@ export const PUBLICATIONS: Publication[] = [
     number: '01',
     title: 'Narrative Theory-Driven LLM Methods for Automatic Story Generation and Understanding: A Survey',
     authors: 'D.Y. Liu, A. Joshi, P. Dawson',
-    venue: 'arXiv preprint arXiv:2602.15851 — under review, Artificial Intelligence Review (Springer)',
+    venue: 'Accepted for publication in Artificial Intelligence Review (Springer) — arXiv preprint arXiv:2602.15851',
     type: 'Preprint',
     theme: 'Narrative Theory & LLMs',
     year: '2026',
