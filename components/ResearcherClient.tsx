@@ -310,7 +310,10 @@ export default function ResearcherClient() {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="text-neutral-500 font-bold shrink-0">{item.number}</span>
-                      <span className="text-white font-medium truncate">{item.title}</span>
+                      <div className="min-w-0">
+                        <p className="text-white font-medium truncate">{item.title}</p>
+                        <p className="text-neutral-500 text-[10px] truncate">{item.venue}</p>
+                      </div>
                       <div className="shrink-0">
                         <PublicationTypeBadge type={item.type} />
                       </div>
