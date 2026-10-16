@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback, useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type MutableRefObject, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { withBasePath } from '@/lib/basePath';
@@ -65,17 +65,17 @@ function useScramble(text: string, durationMs: number) {
 type StreamLine = { id: number; kind: ScriptBeatKind; text: string };
 
 function useTypewriterStream(beats: ScriptBeat[], reducedMotion: boolean) {
-  const [completed, setCompleted] = useState<StreamLine[]>([]);
+  const [completed, setCompleted] = useState<StreamLine[]>(() =>
+    reducedMotion && beats[0] ? [{ id: 0, kind: beats[0].kind, text: beats[0].text }] : []
+  );
   const [current, setCurrent] = useState('');
-  const [currentKind, setCurrentKind] = useState<ScriptBeatKind>(beats[0]?.kind ?? 'action');
+  const [currentKind, setCurrentKind] = useState<ScriptBeatKind>(() => beats[0]?.kind ?? 'action');
 
   useEffect(() => {
     if (beats.length === 0) return;
 
     if (reducedMotion) {
       let index = 0;
-      setCompleted([{ id: 0, kind: beats[0].kind, text: beats[0].text }]);
-      setCurrent('');
       const id = window.setInterval(() => {
         index = (index + 1) % beats.length;
         setCompleted((prev) =>
@@ -89,12 +89,12 @@ function useTypewriterStream(beats: ScriptBeat[], reducedMotion: boolean) {
     let charIndex = 0;
     let nextId = 0;
     let timeoutId = 0;
-    setCurrentKind(beats[0].kind);
 
     const tick = () => {
       const beat = beats[beatIndex];
       charIndex += 1;
       setCurrent(beat.text.slice(0, charIndex));
+      setCurrentKind(beat.kind);
 
       if (charIndex >= beat.text.length) {
         const finished = beat;
@@ -126,17 +126,15 @@ function useTypewriterStream(beats: ScriptBeat[], reducedMotion: boolean) {
 }
 
 function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReduced(media.matches);
-    sync();
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
-  }, []);
-
-  return reduced;
+  return useSyncExternalStore(
+    (callback) => {
+      const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+      media.addEventListener('change', callback);
+      return () => media.removeEventListener('change', callback);
+    },
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () => false,
+  );
 }
 
 type WallEntry = { card: LandingCard; key: string; showCaption: boolean };
@@ -641,7 +639,15 @@ export default function LandingPage() {
   const { completed, current, currentKind } = useTypewriterStream(TYPEWRITER_BEATS, reducedMotion);
   const [autoFocus, setAutoFocus] = useState<'filmmaker' | 'researcher' | null>(null);
   const [pinned, setPinned] = useState<'filmmaker' | 'researcher' | null>(null);
-  const [bgIndex, setBgIndex] = useState(LANDING_BG_START_INDEX);
+  const [bgIndex, setBgIndex] = useState<number>(() => {
+    if (typeof window === 'undefined') return LANDING_BG_START_INDEX;
+
+    const stored = window.localStorage.getItem(BG_STORAGE_KEY);
+    if (!stored) return LANDING_BG_START_INDEX;
+
+    const found = LANDING_BG_CLIPS.findIndex((clip) => clip.file === stored);
+    return found >= 0 ? found : LANDING_BG_START_INDEX;
+  });
   const hoverLeaveTimer = useRef(0);
   const hovered = pinned ?? autoFocus;
   const portalsVisible = hovered !== null;
@@ -652,13 +658,6 @@ export default function LandingPage() {
   if (!bgClip) {
     throw new Error('No landing background clips found in /public/background');
   }
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(BG_STORAGE_KEY);
-    if (!stored) return;
-    const found = LANDING_BG_CLIPS.findIndex((clip) => clip.file === stored);
-    if (found >= 0) setBgIndex(found);
-  }, []);
 
   /**
    * Each film-reel rail is a stack of real DOM frames printed with sprocket numbers, not a

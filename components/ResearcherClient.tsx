@@ -9,11 +9,10 @@ import {
   RESEARCH_TRAJECTORY,
   RESEARCH_LINKS,
   THESIS,
-  ONGOING_WORK,
   RECOGNITION,
   EXPERIENCE,
 } from '@/lib/publications-data';
-import PublicationCard from '@/components/PublicationCard';
+import PublicationCard, { PublicationTypeBadge } from '@/components/PublicationCard';
 import {
   Mail,
   ExternalLink,
@@ -147,8 +146,11 @@ export default function ResearcherClient() {
               </div>
 
               {Object.entries(PUBLICATIONS_BY_THEME).map(([theme, publications]) => (
-                <div key={theme} className="space-y-3">
-                  <h3 className="text-xs sm:text-sm tracking-[0.2em] uppercase text-white font-bold border-b border-white/10 pb-2">
+                <div
+                  key={theme}
+                  className="space-y-3 rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))] p-3 sm:p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
+                >
+                  <h3 className="text-[10px] sm:text-xs tracking-[0.26em] uppercase text-neutral-300 font-bold border-b border-white/10 pb-2">
                     {theme}
                   </h3>
                   <div className="space-y-3">
@@ -158,30 +160,6 @@ export default function ResearcherClient() {
                   </div>
                 </div>
               ))}
-
-              <div className="space-y-3">
-                <h3 className="text-xs sm:text-sm tracking-[0.2em] uppercase text-white font-bold border-b border-white/10 pb-2">
-                  Ongoing Work
-                </h3>
-                <div className="space-y-3">
-                  {ONGOING_WORK.map((work) => (
-                    <div
-                      key={work.id}
-                      className="border border-white/20 bg-neutral-950 p-4 sm:p-5 flex flex-col gap-2"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <h4 className="text-sm sm:text-base text-white font-medium leading-snug">
-                          {work.title}
-                        </h4>
-                        <span className="shrink-0 text-[9px] uppercase tracking-wider border text-emerald-300 border-emerald-300/30 px-2 py-0.5 whitespace-nowrap">
-                          Ongoing
-                        </span>
-                      </div>
-                      <p className="text-xs text-neutral-400 leading-relaxed">{work.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
 
               <div className="pt-2 flex justify-end">
                 <a
@@ -333,9 +311,9 @@ export default function ResearcherClient() {
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="text-neutral-500 font-bold shrink-0">{item.number}</span>
                       <span className="text-white font-medium truncate">{item.title}</span>
-                      <span className="text-[10px] text-neutral-400 bg-neutral-900 border border-white/10 px-2 py-0.5 whitespace-nowrap shrink-0">
-                        {item.type}
-                      </span>
+                      <div className="shrink-0">
+                        <PublicationTypeBadge type={item.type} />
+                      </div>
                     </div>
                     <div className="flex items-center gap-3 text-neutral-400 text-[11px] sm:text-xs shrink-0">
                       <span>{item.year}</span>

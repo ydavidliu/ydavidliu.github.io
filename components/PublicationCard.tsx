@@ -2,19 +2,48 @@
 
 import React from 'react';
 import { Publication } from '@/lib/publications-data';
-import { ExternalLink } from 'lucide-react';
+import { BookOpen, ExternalLink, FileText, Presentation } from 'lucide-react';
 
 interface PublicationCardProps {
   publication: Publication;
 }
 
-const TYPE_LABEL_CLASS: Record<Publication['type'], string> = {
-  Preprint: 'text-amber-300 border-amber-300/30',
-  Conference: 'text-sky-300 border-sky-300/30',
-  'Book Chapter': 'text-violet-300 border-violet-300/30',
+export const TYPE_META: Record<
+  Publication['type'],
+  { className: string; icon: typeof FileText }
+> = {
+  Preprint: {
+    className:
+      'border-amber-300/45 bg-[radial-gradient(circle_at_top,_rgba(251,191,36,0.25),rgba(251,191,36,0.08)_35%,rgba(9,9,11,0.78)_100%)] text-amber-100 shadow-[0_0_18px_rgba(251,191,36,0.12)]',
+    icon: FileText,
+  },
+  Conference: {
+    className:
+      'border-sky-300/45 bg-[radial-gradient(circle_at_top,_rgba(96,165,250,0.28),rgba(96,165,250,0.08)_35%,rgba(9,9,11,0.78)_100%)] text-sky-100 shadow-[0_0_18px_rgba(96,165,250,0.12)]',
+    icon: Presentation,
+  },
+  'Book Chapter': {
+    className:
+      'border-violet-300/45 bg-[radial-gradient(circle_at_top,_rgba(167,139,250,0.30),rgba(167,139,250,0.10)_35%,rgba(9,9,11,0.78)_100%)] text-violet-100 shadow-[0_0_18px_rgba(167,139,250,0.12)]',
+    icon: BookOpen,
+  },
 };
 
+export function PublicationTypeBadge({ type }: { type: Publication['type'] }) {
+  const { className, icon: Icon } = TYPE_META[type];
+
+  return (
+    <span
+      className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[8.5px] sm:text-[9px] uppercase tracking-[0.18em] whitespace-nowrap font-medium ${className}`}
+    >
+      <Icon className="h-3 w-3 drop-shadow-[0_0_8px_rgba(255,255,255,0.35)]" aria-hidden="true" />
+      {type}
+    </span>
+  );
+}
+
 export default function PublicationCard({ publication }: PublicationCardProps) {
+  const { className, icon: Icon } = TYPE_META[publication.type];
   return (
     <div
       id={`publication-card-${publication.id}`}
@@ -27,11 +56,7 @@ export default function PublicationCard({ publication }: PublicationCardProps) {
             {publication.title}
           </h3>
         </div>
-        <span
-          className={`shrink-0 text-[9px] uppercase tracking-wider border px-2 py-0.5 whitespace-nowrap ${TYPE_LABEL_CLASS[publication.type]}`}
-        >
-          {publication.type}
-        </span>
+        <PublicationTypeBadge type={publication.type} />
       </div>
 
       <p className="text-xs text-neutral-400 pl-0 sm:pl-7">{publication.authors}</p>

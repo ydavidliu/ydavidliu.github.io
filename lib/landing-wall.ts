@@ -381,7 +381,7 @@ export const TYPEWRITER_BEATS: ScriptBeat[] = [
   { kind: 'character', text: 'DAVID' },
   {
     kind: 'dialogue',
-    text: 'With Aditya Joshi and Paul Dawson. arXiv 2602.15851, under review at Artificial Intelligence Review.',
+    text: 'With Aditya Joshi and Paul Dawson. Accepted for publication in Artificial Intelligence Review.',
   },
   {
     kind: 'action',

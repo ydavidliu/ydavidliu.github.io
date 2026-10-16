@@ -193,7 +193,7 @@ export default function PortfolioClient({ initialFilms }: { initialFilms: FilmPr
                 I&apos;m a filmmaker based in Sydney.
               </p>
               <p>
-                I write, direct, and edit my own films. I also collaborate as a cinematographer with others. I work with a variety of genres, including drama, comedy, and horror. I'm interested in telling stories about personal experiences that are also universal.
+                I write, direct, and edit my own films. I also collaborate as a cinematographer with others. I work with a variety of genres, including drama, comedy, and horror. I&apos;m interested in telling stories about personal experiences that are also universal.
               </p>
             </div>
 
