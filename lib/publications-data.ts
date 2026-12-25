@@ -34,6 +34,8 @@ export const RESEARCH_TRAJECTORY =
 export const RESEARCH_LINKS = {
   googleScholar: 'https://scholar.google.com/citations?user=yoWsB_0AAAAJ&hl=en&oi=sra',
   unswNlpGroup: 'https://unswnlp.github.io/',
+  // Website copy of the CV.
+  cv: '/researcher/David-Yiyang-Liu-CV.pdf',
   email: 'daavidliu@gmail.com',
 };
 
