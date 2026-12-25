@@ -1,4 +1,7 @@
-export type ResearchTheme = 'Narrative Theory & LLMs' | 'AI in Filmmaking Education';
+export type ResearchTheme =
+  | 'Narrative Theory & LLMs'
+  | 'Machine Translation & Evaluation'
+  | 'AI in Filmmaking Education';
 
 export interface Publication {
   id: string;
@@ -6,7 +9,7 @@ export interface Publication {
   title: string;
   authors: string;
   venue: string;
-  type: 'Preprint' | 'Conference' | 'Book Chapter';
+  type: 'Preprint' | 'Journal' | 'Conference' | 'Book Chapter';
   theme: ResearchTheme;
   year: string;
   link?: string;
@@ -65,7 +68,7 @@ export interface RecognitionItem {
 
 export const RECOGNITION: RecognitionItem[] = [
   { id: 'rtp', title: 'Research Training Program (RTP) Scholarship', org: 'UNSW', year: '2025–2027' },
-  { id: 'drtg', title: 'Domestic Research Training Grant (DRTG)', org: 'UNSW', year: '2026' },
+  { id: 'drtg', title: 'Development and Research Training Grant (DRTG)', org: 'UNSW', year: '2026' },
   { id: 'stemm-champion', title: 'STEMM Champion', org: 'UNSW STEMM Champions Program', year: '2026' },
   { id: 'tor-scholarship', title: 'Taste of Research Scholarship', org: 'UNSW', year: '2024' },
 ];
@@ -106,24 +109,24 @@ export const PUBLICATIONS: Publication[] = [
     number: '01',
     title: 'Narrative Theory-Driven LLM Methods for Automatic Story Generation and Understanding: A Survey',
     authors: 'D.Y. Liu, A. Joshi, P. Dawson',
-    venue: 'Accepted for publication in Artificial Intelligence Review (Springer)',
-    type: 'Preprint',
+    venue: 'Artificial Intelligence Review (Springer), published online 30 October 2026',
+    type: 'Journal',
     theme: 'Narrative Theory & LLMs',
     year: '2026',
-    link: 'https://arxiv.org/abs/2602.15851',
+    link: 'https://doi.org/10.1007/s10462-026-11717-0',
     abstract:
       'A survey investigating how narrative theories are applied through large language models in story generation and comprehension tasks. Categorizes NLP research using narratological distinctions and finds that narrative sources extend beyond traditional literature, theoretical synthesis and validation are achievable outcomes, and generation work lags in theoretical application and exploration of non-fiction narratives.',
   },
   {
     id: 'retell-reward-repeat-2026',
     number: '02',
-    title: 'Retell, Reward, Repeat: Reinforcement Learning for Narrative Theory-Informed Story Retelling',
-    authors: 'D.Y. Liu, X. Muston, D. Srirag, A. Joshi, S. Sequoiah-Grayson',
+    title: 'Retell, Reward, Repeat: Reinforcement Learning for Narrative Theory-Informed Counterfactual Storytelling',
+    authors: 'D.Y. Liu, X. Muston, D. Srirag, A. Joshi, P. Dawson, S. Sequoiah-Grayson',
     venue: 'Proceedings of INLG 2026',
     type: 'Conference',
     theme: 'Narrative Theory & LLMs',
     year: '2026',
-    link: 'https://arxiv.org/abs/2601.17226',
+    link: 'https://aclanthology.org/2026.inlg-long.2/',
     abstract:
       'Introduces RRR, a reinforcement learning approach combining narratology with scalar narrativity to teach story structure to LLMs. Using the TimeTravel dataset extended with human-annotated narrative stages, the method employs d-RLAIF to create training signals without reference outputs, outperforming few-shot and SFT baselines in logic, rationality, and completeness.',
   },
@@ -132,8 +135,8 @@ export const PUBLICATIONS: Publication[] = [
     number: '03',
     title: 'Unreliable Narrator Framing as a Cost-effective Mechanism for Satire Explanation of Australian and American Satirical News',
     authors: 'K. Gupta, D.Y. Liu, A. Joshi',
-    venue: 'arXiv preprint arXiv:2610.12863',
-    type: 'Preprint',
+    venue: 'ALTA 2026 (24th Annual Workshop of the Australasian Language Technology Association)',
+    type: 'Conference',
     theme: 'Narrative Theory & LLMs',
     year: '2026',
     link: 'https://arxiv.org/abs/2610.12863',
@@ -143,7 +146,7 @@ export const PUBLICATIONS: Publication[] = [
   {
     id: 'narrative-mechanisms-2026',
     number: '04',
-    title: 'Language Models Have Interpretable Narrative Mechanisms',
+    title: 'Interpreting Narrative Mechanisms in Language Models',
     authors: 'D.Y. Liu, A. Joshi, P. Dawson, A. Piper',
     venue: 'arXiv preprint arXiv:2610.12989',
     type: 'Preprint',
@@ -151,11 +154,25 @@ export const PUBLICATIONS: Publication[] = [
     year: '2026',
     link: 'https://arxiv.org/abs/2610.12989',
     abstract:
-      'We investigate whether language models contain internal components that contribute to representing narrativity, the degree to which a text exhibits narrative properties. Across GPT-2 Small, Gemma-2-2B, and Llama-3.1-8B, we identify attention heads, MLP neurons, and sparse autoencoder features whose activations correlate with narrativity. Ablating selected neuron and feature sets increases next-token prediction loss more for high-narrativity than for low-narrativity texts, and reduces the narrativity of open-ended generations. On downstream benchmarks, the largest effects occur in story completion and narrative question answering, while results on confabulation and hallucination benchmarks are mixed. These findings provide causal evidence that selected sets of narrative-associated components contribute to model behaviour, while their internal organisation and relation to narrative theory remain open questions.',
+      'Narratology is the field of study concerned with theorising properties of narrative communication. We propose extending its objects of study to include language models (LMs) and present a mechanistic study of how LMs represent narrativity, the degree to which a text exhibits narrative properties. Across GPT-2-Small, Gemma-2-2B, and Llama-3.1-8B, we identify attention heads, MLP neurons, and SAE features whose activations correlate with narrativity. Ablating these components disproportionately increases loss on high-narrativity texts and reduces the narrativity of generations, but benchmark results are mixed. Neuronpedia explanations of identified SAE features carry signals that correspond with theoretical cognitive narrative dimensions. We propose new research directions in which language models can be studied as narrative models, with their computational mechanisms interpretable as theoretical components, and investigate how they contribute to downstream behaviours.',
+  },
+  {
+    id: 'emergency-warning-translation-2026',
+    number: '05',
+    title: 'How Well Can LLMs Translate Emergency Warnings? An Evaluation of Translation Quality Using Human Error Annotations',
+    authors:
+      'K. Kurniawan, H. Ali, A. Almutairi, G. Alselwi, U. Farooq, Y. Guo, D.Y. Liu, D. Nguyen, Q.M. Phan, D. Rastogi, M.R. Raza, A. Singh, D. Srirag, B. Suleiman, D.-K. Tran, H. Zhao, A. Joshi, R. Masood, G. Batista, S. Kanhere',
+    venue: 'arXiv preprint arXiv:2612.30044',
+    type: 'Preprint',
+    theme: 'Machine Translation & Evaluation',
+    year: '2026',
+    link: 'https://arxiv.org/abs/2612.30044',
+    abstract:
+      "LLMs' capabilities for emergency warning translation and their evaluation remain understudied. We annotate translations of CrisiText dataset samples using MQM, identify common error categories, and meta-evaluate LLM-based metrics. We show that despite their high-quality translations, LLMs still struggle with emergency-critical information. We also show that while LLM-as-a-judge correlates best with humans, the correlation remains moderate for judging individual translations. Our work highlights opportunities to improve LLM-based machine translation of emergency warnings.",
   },
   {
     id: 'vr-filmmaking-education-2025',
-    number: '05',
+    number: '06',
     title: 'Filmmaking Education Using Virtual Reality and Generative AI for Real-Time Feedback in Simulated Environments',
     authors: 'A. Darejeh, D. Liu, S. Mashayekh',
     venue: '2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)',
@@ -167,13 +184,14 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     id: 'metaverse-filmmaking-education',
-    number: '06',
+    number: '07',
     title: 'Metaverse and Virtual Reality Integration in Filmmaking Education: Applications in Cinematography and Artificial Intelligence Feedback',
-    authors: 'D. Liu, A. Darejeh, S.M.E. Sepasgozar',
+    authors: 'David Yiyang Liu, A. Darejeh, S.M.E. Sepasgozar',
     venue: 'Metaverse, Generative AI, and Brain–Computer Interfaces (book chapter)',
     type: 'Book Chapter',
     theme: 'AI in Filmmaking Education',
-    year: '2025',
+    year: '2026',
+    link: 'https://doi.org/10.1201/9781003557555-6',
     abstract:
       'A book chapter examining how metaverse and VR technologies integrate with AI-driven feedback systems in cinematography education.',
   },

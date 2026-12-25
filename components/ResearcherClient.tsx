@@ -29,7 +29,7 @@ import {
 
 // Publications grouped by research theme, in the order themes first appear
 // (current focus — narrative theory & LLMs — leads; earlier filmmaking-education
-// work follows), so the four papers read as two coherent threads rather than a flat list.
+// work follows), so the papers read as coherent threads rather than a flat list.
 const PUBLICATIONS_BY_THEME = PUBLICATIONS.reduce<Record<string, typeof PUBLICATIONS>>(
   (groups, publication) => {
     (groups[publication.theme] ||= []).push(publication);

@@ -381,7 +381,7 @@ export const TYPEWRITER_BEATS: ScriptBeat[] = [
   { kind: 'character', text: 'DAVID' },
   {
     kind: 'dialogue',
-    text: 'With Aditya Joshi and Paul Dawson. Accepted for publication in Artificial Intelligence Review (Springer).',
+    text: 'With Aditya Joshi and Paul Dawson. Published in Artificial Intelligence Review (Springer), 2026.',
   },
   {
     kind: 'action',
@@ -396,7 +396,7 @@ export const TYPEWRITER_BEATS: ScriptBeat[] = [
   { kind: 'character', text: 'DAVID' },
   {
     kind: 'dialogue',
-    text: 'With Xandria Muston, Dhruv Srirag, Aditya Joshi, and Sebastian Sequoiah-Grayson. Proceedings of INLG 2026.',
+    text: 'With Xanthe Muston, Dipankar Srirag, Aditya Joshi, Paul Dawson, and Sebastian Sequoiah-Grayson. Proceedings of INLG 2026.',
   },
   {
     kind: 'action',
