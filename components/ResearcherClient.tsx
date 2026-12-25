@@ -12,6 +12,7 @@ import {
   RECOGNITION,
   EXPERIENCE,
 } from '@/lib/publications-data';
+import { withBasePath } from '@/lib/basePath';
 import PublicationCard, { PublicationTypeBadge } from '@/components/PublicationCard';
 import {
   Mail,
@@ -21,6 +22,7 @@ import {
   BookOpen,
   Compass,
   Users,
+  FileText,
   FlaskConical,
   Award,
   Briefcase,
@@ -187,16 +189,28 @@ export default function ResearcherClient() {
                 <p className="text-xs text-neutral-400 tracking-wider mt-1 italic">
                   {RESEARCHER_INFO.title.toUpperCase()} — {RESEARCHER_INFO.affiliation.toUpperCase()}
                 </p>
-                <a
-                  href={RESEARCH_LINKS.unswNlpGroup}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 hover:text-white tracking-wider mt-2 transition-colors"
-                >
-                  <Users className="w-3 h-3" />
-                  <span>MEMBER OF THE {RESEARCHER_INFO.group.toUpperCase()} RESEARCH GROUP</span>
-                  <ExternalLink className="w-2.5 h-2.5" />
-                </a>
+                <div className="flex flex-wrap gap-x-5">
+                  <a
+                    href={RESEARCH_LINKS.unswNlpGroup}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 hover:text-white tracking-wider mt-2 transition-colors"
+                  >
+                    <Users className="w-3 h-3" />
+                    <span>MEMBER OF THE {RESEARCHER_INFO.group.toUpperCase()} RESEARCH GROUP</span>
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                  <a
+                    href={withBasePath(RESEARCH_LINKS.cv)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 hover:text-white tracking-wider mt-2 transition-colors"
+                  >
+                    <FileText className="w-3 h-3" />
+                    <span>CURRICULUM VITAE (PDF)</span>
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                </div>
               </div>
 
               <div className="shrink-0 border border-white/20">
@@ -338,6 +352,15 @@ export default function ResearcherClient() {
             </div>
 
             <div className="pt-4 border-t border-white/20 flex flex-wrap items-center gap-3 text-xs">
+              <a
+                href={withBasePath(RESEARCH_LINKS.cv)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 border border-white/20 px-3 py-2 hover:bg-white hover:text-black transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>CURRICULUM VITAE (PDF)</span>
+              </a>
               <a
                 href={RESEARCH_LINKS.googleScholar}
                 target="_blank"

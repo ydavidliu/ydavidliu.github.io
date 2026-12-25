@@ -45,6 +45,12 @@ test('exports SEO discovery files', async () => {
   assert.match(ai, /David Yiyang Liu/i, 'ai.txt should describe the same site summary for AI crawlers');
 });
 
+test('exports the CV and links to it from the researcher page', async () => {
+  await assertFile('researcher/David-Yiyang-Liu-CV.pdf');
+  const html = await assertFile('researcher.html');
+  assert.match(html, /href="[^"]*\/researcher\/David-Yiyang-Liu-CV\.pdf"/, 'researcher.html should link to the CV');
+});
+
 test('exports a not-found page', async () => {
   await assertFile('404.html');
 });
