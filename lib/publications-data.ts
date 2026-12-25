@@ -50,14 +50,8 @@ export interface OngoingWork {
   description: string;
 }
 
-export const ONGOING_WORK: OngoingWork[] = [
-  {
-    id: 'narraneurons',
-    title: 'NarraNeurons: Narrativity-Sensitive Neurons in Open-Weight LLMs',
-    description:
-      'Identifying narrativity-sensitive neurons in open-weight LLMs via ablation studies, showing they play a distinct, measurable role in narrative representation and generation.',
-  },
-];
+// Nothing listed right now. The landing page shows the first entry when there is one.
+export const ONGOING_WORK: OngoingWork[] = [];
 
 export interface RecognitionItem {
   id: string;
