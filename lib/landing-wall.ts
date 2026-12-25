@@ -497,7 +497,7 @@ export const TYPEWRITER_BEATS: ScriptBeat[] = [
   { kind: 'character', text: 'DAVID' },
   {
     kind: 'dialogue',
-    text: 'Research Training Program Scholarship, 2025 to 2027. Domestic Research Training Grant, 2026. STEMM Champion, 2026. Taste of Research Scholarship, 2024.',
+    text: 'Research Training Program Scholarship, 2025 to 2027. Development and Research Training Grant, 2026. STEMM Champion, 2026. Taste of Research Scholarship, 2024.',
   },
   { kind: 'transition', text: 'CUT TO:' },
 
