@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Publication } from '@/lib/publications-data';
-import { BookOpen, ExternalLink, FileText, Presentation } from 'lucide-react';
+import { BookOpen, ExternalLink, FileText, GraduationCap, Presentation } from 'lucide-react';
 
 interface PublicationCardProps {
   publication: Publication;
@@ -16,6 +16,11 @@ export const TYPE_META: Record<
     className:
       'border-amber-300/45 bg-[radial-gradient(circle_at_top,_rgba(251,191,36,0.25),rgba(251,191,36,0.08)_35%,rgba(9,9,11,0.78)_100%)] text-amber-100 shadow-[0_0_18px_rgba(251,191,36,0.12)]',
     icon: FileText,
+  },
+  Journal: {
+    className:
+      'border-emerald-300/45 bg-[radial-gradient(circle_at_top,_rgba(52,211,153,0.28),rgba(52,211,153,0.08)_35%,rgba(9,9,11,0.78)_100%)] text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,0.12)]',
+    icon: GraduationCap,
   },
   Conference: {
     className:
