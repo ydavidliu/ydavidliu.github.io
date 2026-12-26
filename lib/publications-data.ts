@@ -99,6 +99,58 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
+export interface TaughtCourse {
+  id: string;
+  title: string;
+  code: string;
+  term: string;
+  description: string;
+  quote: string;
+}
+
+// Ratings: weighted mean of the overall-satisfaction question in the UNSW surveys for
+// both courses. Quotes are anonymous student comments, kept word for word.
+export const TEACHING = {
+  ratings:
+    'Rated 5.6 out of 6 for teaching overall, and all 43 students who responded were satisfied (UNSW surveys, 2025 and 2026).',
+  courses: [
+    {
+      id: 'arts2065',
+      title: 'Screen Production II',
+      code: 'ARTS2065',
+      term: 'Term 3 2026',
+      description: 'I guided student teams through their film projects and gave feedback in class.',
+      quote:
+        'I liked my tutor David and his style of teaching – he was pretty relaxed and chill, and encouraged the class to voice their opinions and thoughts related to the content we were learning. He always answered my questions and gave very helpful feedback.',
+    },
+    {
+      id: 'comp9024',
+      title: 'Data Structures & Algorithms',
+      code: 'COMP9024',
+      term: 'Term 3 2025',
+      description: 'I ran tutorials and encouraged students to take part.',
+      quote:
+        'It’s truly a lighthearted, enjoyable, and engaging experience to attend your classes.',
+    },
+  ] satisfies TaughtCourse[],
+  relatedWork: [
+    {
+      id: 'vr-filmmaking-education',
+      title: 'VR filmmaking education research',
+      year: '2024–2026',
+      description:
+        'I designed and developed a VR game that teaches cinematography skills, and co-authored a paper and a book chapter on VR and generative AI in filmmaking education.',
+    },
+    {
+      id: 'stemm-champion',
+      title: 'UNSW STEMM Champion',
+      year: '2026',
+      description:
+        'I was selected as a 2026 UNSW STEMM Champion, representing and promoting STEMM to prospective students and the wider community.',
+    },
+  ],
+};
+
 export const PUBLICATIONS: Publication[] = [
   {
     id: 'narrative-theory-survey-2026',
