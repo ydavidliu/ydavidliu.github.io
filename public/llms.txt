@@ -20,6 +20,10 @@ David Yiyang Liu's current research explores how LLMs can be understood as compu
 - Exploring AI-assisted filmmaking education and feedback systems
 - Developing research on story generation, understanding, and narrative evaluation
 
+## Teaching
+- Casual Academic at UNSW: Data Structures & Algorithms (COMP9024, Term 3 2025) and Screen Production II (ARTS2065, Term 3 2026)
+- Rated 5.6 out of 6 for teaching overall, and all 43 students who responded were satisfied (UNSW surveys, 2025 and 2026)
+
 ## Portfolio and profile
 - Home: https://ydavidliu.github.io/
 - Filmmaker portfolio: https://ydavidliu.github.io/filmmaker

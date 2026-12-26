@@ -11,6 +11,7 @@ import {
   THESIS,
   RECOGNITION,
   EXPERIENCE,
+  TEACHING,
 } from '@/lib/publications-data';
 import { withBasePath } from '@/lib/basePath';
 import PublicationCard, { PublicationTypeBadge } from '@/components/PublicationCard';
@@ -41,7 +42,7 @@ const PUBLICATIONS_BY_THEME = PUBLICATIONS.reduce<Record<string, typeof PUBLICAT
 );
 
 export default function ResearcherClient() {
-  const [activeTab, setActiveTab] = useState<'publications' | 'about' | 'contact'>('about');
+  const [activeTab, setActiveTab] = useState<'publications' | 'teaching' | 'about' | 'contact'>('about');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = () => {
@@ -52,7 +53,7 @@ export default function ResearcherClient() {
 
   return (
     <main className="min-h-screen bg-black text-white selection:bg-neutral-800 flex flex-col justify-between p-4 sm:p-6 md:p-8 lg:p-10">
-      <header className="w-full flex items-center justify-between pb-6 sm:pb-8 border-b border-white/20">
+      <header className="w-full flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pb-6 sm:pb-8 border-b border-white/20">
         <Link
           href="/filmmaker"
           className="group inline-block"
@@ -72,7 +73,7 @@ export default function ResearcherClient() {
           </p>
         </Link>
 
-        <nav className="flex items-center gap-6 sm:gap-10 text-xs sm:text-sm tracking-[0.2em]">
+        <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6 md:gap-x-10 text-xs sm:text-sm tracking-[0.1em] sm:tracking-[0.2em]">
           <button
             id="nav-publications-btn"
             onClick={() => setActiveTab('publications')}
@@ -83,6 +84,17 @@ export default function ResearcherClient() {
             }`}
           >
             PUBLICATIONS
+          </button>
+          <button
+            id="nav-teaching-btn"
+            onClick={() => setActiveTab('teaching')}
+            className={`transition-colors uppercase pb-1 border-b ${
+              activeTab === 'teaching'
+                ? 'text-white border-white font-bold'
+                : 'text-neutral-500 border-transparent hover:text-neutral-300'
+            }`}
+          >
+            TEACHING
           </button>
           <button
             id="nav-about-btn"
@@ -174,6 +186,68 @@ export default function ResearcherClient() {
                   <span>VIEW FULL PROFILE ON GOOGLE SCHOLAR</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'teaching' && (
+          <div className="max-w-4xl mx-auto border border-white/20 bg-neutral-950 p-6 sm:p-10 space-y-8">
+            <div className="border-b border-white/20 pb-4">
+              <h2 className="text-base sm:text-lg tracking-[0.2em] uppercase font-bold text-white">
+                TEACHING
+              </h2>
+              <p className="text-xs text-neutral-400 tracking-wider mt-1 italic">
+                CASUAL ACADEMIC — {RESEARCHER_INFO.affiliation.toUpperCase()}
+              </p>
+            </div>
+
+            <p className="text-sm sm:text-base text-white leading-relaxed">{TEACHING.ratings}</p>
+
+            <div className="space-y-3 pt-4 border-t border-white/20">
+              <h3 className="text-xs sm:text-sm tracking-[0.2em] uppercase text-white font-bold">
+                COURSES
+              </h3>
+              <div className="border border-white/10 divide-y divide-white/10 text-xs">
+                {TEACHING.courses.map((course) => (
+                  <div key={course.id} className="p-3 sm:p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-x-3 gap-y-1 flex-wrap">
+                      <div className="flex items-center gap-2">
+                        <GraduationCap className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
+                        <span className="text-white font-medium">
+                          {course.title} ({course.code})
+                        </span>
+                      </div>
+                      <span className="text-neutral-400 text-[11px] pl-5 sm:pl-0">{course.term}</span>
+                    </div>
+                    <p className="text-neutral-400 pl-5">{course.description}</p>
+                    <figure className="ml-5 border-l border-white/20 pl-4 space-y-1.5">
+                      <blockquote className="text-xs sm:text-sm text-neutral-300 leading-relaxed italic">
+                        “{course.quote}”
+                      </blockquote>
+                      <figcaption className="text-neutral-500 text-[11px]">
+                        Anonymous student feedback
+                      </figcaption>
+                    </figure>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-4 border-t border-white/20">
+              <h3 className="text-xs sm:text-sm tracking-[0.2em] uppercase text-white font-bold">
+                RELATED WORK
+              </h3>
+              <div className="border border-white/10 divide-y divide-white/10 text-xs">
+                {TEACHING.relatedWork.map((item) => (
+                  <div key={item.id} className="p-3 sm:p-4 space-y-1.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-white font-medium">{item.title}</span>
+                      <span className="text-neutral-400 text-[11px] shrink-0">{item.year}</span>
+                    </div>
+                    <p className="text-neutral-400">{item.description}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
